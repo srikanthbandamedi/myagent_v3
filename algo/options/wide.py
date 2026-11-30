@@ -14,7 +14,7 @@ logs/options/<day>.json under "wide" (snap.py keeps that key), then with `write`
 import sys, os, json, csv, subprocess, time
 
 D = os.path.dirname(os.path.abspath(__file__))
-REPO = '/home/claude/myagent_v2'
+REPO = '/home/claude/myagent_v3'
 day, tm, label = sys.argv[1], sys.argv[2], sys.argv[3]
 files = [a for a in sys.argv[4:] if a != 'write']
 U = json.load(open(os.path.join(D, 'wide_universe.json')))

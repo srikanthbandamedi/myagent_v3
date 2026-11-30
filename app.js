@@ -18,7 +18,7 @@
 
   // Logs are read straight from the repo (2026-11-06), so a log push shows up within minutes
   // without waiting for a GitHub Pages deploy. Falls back to the deployed copy if that fails.
-  const RAW = 'https://raw.githubusercontent.com/srikanthbandamedi/myagent_v2/main/';
+  const RAW = 'https://raw.githubusercontent.com/srikanthbandamedi/myagent_v3/main/';
   async function fetchLog(path) {
     const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     if (!local) {
