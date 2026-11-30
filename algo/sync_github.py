@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Copies the bot code, configs, prompts, states and logs from this folder to myagent_v2/algo/ (account numbers masked, bars excluded).
-# Then: cd /home/claude/myagent_v2 && git add algo && git commit -m "Sync algo" && git push
+# Copies the bot code, configs, prompts, states and logs from this folder to myagent_v3/algo/ (account numbers masked, bars excluded).
+# Then: cd /home/claude/myagent_v3 && git add algo && git commit -m "Sync algo" && git push
 import os,shutil,sys
-D='/mnt/project-files/T-V3-investing-com'; OUT='/home/claude/myagent_v2/algo'
+D='/mnt/project-files/T-V3-investing-com'; OUT='/home/claude/myagent_v3/algo'
 SKIPD={'bars','backups','__pycache__','bars_5min','daily','deep'}
 EXT={'.py','.sh','.txt','.md','.json','.html','.js','.css','.csv','.yml'}
 MAX=2*1024*1024

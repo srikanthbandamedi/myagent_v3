@@ -14,7 +14,7 @@ import sys, csv, os, shutil, subprocess, time, json
 D = os.path.dirname(os.path.abspath(__file__))
 INTRA = 'intraday' in sys.argv[3:]
 OUT = os.path.join(D, 'calls_puts_intraday.csv' if INTRA else 'calls_puts_daily.csv')
-REPO = '/home/claude/myagent_v2'
+REPO = '/home/claude/myagent_v3'
 COLS = ['date', 'time_ct', 'symbol', 'last', 'pct_change', 'call_vol', 'put_vol', 'put_call_ratio',
         'call_oi', 'put_oi', 'oi_put_call_ratio', 'call_premium', 'put_premium', 'call_vol_avg10', 'put_vol_avg10', 'call_vol_avg20', 'put_vol_avg20', 'call_premium_7d', 'put_premium_7d'] + (['signal'] if INTRA else [])
 

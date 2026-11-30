@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Append one pass to myagent_v2 logs and push (live_step_prompt step 10).
+"""Append one pass to myagent_v3 logs and push (live_step_prompt step 10).
 Usage: site_log.py "H:MM" START_HH:MM:SS "note line" ["note line" ...]   (calls from TV calls at/after START)"""
 import json, os, subprocess, sys, math
 from datetime import datetime
 from zoneinfo import ZoneInfo
-SD = os.path.dirname(os.path.abspath(__file__)); REPO = '/home/claude/myagent_v2'
+SD = os.path.dirname(os.path.abspath(__file__)); REPO = '/home/claude/myagent_v3'
 D = os.path.abspath(os.environ.get('TV3_HOME') or SD)  # profile folder (dry_sp / dry_ndx) or the main folder
 TAG = os.environ.get('TV3_TAG', '')  # e.g. 'S&P 201-300' -> heading 'Live, 9:05 CT (dry run, S&P 201-300)'
 label, start, notes = sys.argv[1], sys.argv[2], sys.argv[3:]

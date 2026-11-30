@@ -1,8 +1,8 @@
 """Merge every 5-min bar the bot has downloaded (picker/bars, bars/, dry_*/bars) into GitHub repo
-myagent_v2 data/bars_5min (CRLF, append newer rows only), then commit + push.
+myagent_v3 data/bars_5min (CRLF, append newer rows only), then commit + push.
 Usage: python3 push_bars.py        -> dry check;  python3 push_bars.py write -> write, commit, push."""
 import os,sys,glob,collections
-D='/mnt/project-files/T-V3-investing-com'; REPO='/home/claude/myagent_v2'; R=REPO+'/data/bars_5min/'
+D='/mnt/project-files/T-V3-investing-com'; REPO='/home/claude/myagent_v3'; R=REPO+'/data/bars_5min/'
 WRITE=len(sys.argv)>1
 def rd(f):
     L=open(f).read().strip().splitlines(); out={}

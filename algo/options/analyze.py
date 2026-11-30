@@ -14,7 +14,7 @@ with avg10/avg20 columns), deep/<SYM>.json.
 """
 import sys, os, json, glob, datetime as dt, subprocess, time
 D = os.path.dirname(os.path.abspath(__file__))
-REPO = '/home/claude/myagent_v2'
+REPO = '/home/claude/myagent_v3'
 cmd, day = sys.argv[1], sys.argv[2]
 A = os.path.join(D, 'analysis', day)
 f = lambda x: float(x) if x not in (None, '', 'None') else None

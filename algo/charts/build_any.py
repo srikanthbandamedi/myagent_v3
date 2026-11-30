@@ -3,7 +3,7 @@ python3 build_any.py DAY PREV out.json   e.g. 2026-11-04 2026-11-03
 Profiles: sp/ndx -> folder (root D for live) found from the logs. Trades: from that folder's state.json when
 state['day']==DAY, else rebuilt from the day's log (dry fills at the logged price). Bars: GitHub repo data/bars_5min."""
 import sys, json, csv, os, tempfile, math
-D='/mnt/project-files/T-V3-investing-com'; REPO='/home/claude/myagent_v2/data/bars_5min/'
+D='/mnt/project-files/T-V3-investing-com'; REPO='/home/claude/myagent_v3/data/bars_5min/'
 sys.path.insert(0, D)
 import trend_rule_v3 as R
 DAY, PREV, OUT = sys.argv[1:4]

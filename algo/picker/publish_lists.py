@@ -3,7 +3,7 @@
 Never blocks trading: errors go to D/errors.csv."""
 import json, os, subprocess
 from datetime import datetime
-HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.dirname(HERE); REPO = '/home/claude/myagent_v2'
+HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.dirname(HERE); REPO = '/home/claude/myagent_v3'
 def git(*a): return subprocess.run(['git', '-C', REPO] + list(a), capture_output=True, text=True)
 try:
     L = json.load(open(os.path.join(HERE, 'lists.json')))

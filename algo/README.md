@@ -65,7 +65,7 @@ Positions are held overnight. There is no end-of-day sell-off.
 - `trend_rule_v3.py`: the rule and indicators. `MODES['regular_hold']` is the one in use.
 - `config.json`: the main (live) bot config. `mode` is `dry_run` and must not be switched to `live` without the user's message.
 - `dry_sp/`, `dry_ndx/`: dry-run profiles, each with `config.json`, `state.json`, per-day logs and call logs.
-- `site_log.py`: writes each pass to the website log (`logs/YYYY-MM-DD.txt` in the myagent_v2 repo).
+- `site_log.py`: writes each pass to the website log (`logs/YYYY-MM-DD.txt` in the myagent_v3 repo).
 - `options/`: the calls vs puts snapshot scripts (`snap.py`, `wide.py`, `analyze.py`, `grab.py`). Options data is info
   only and is never used as a trade filter.
 - `backtest/`: every backtest script and report behind the rule choices. The 5-min bars themselves are in the repo's
@@ -77,4 +77,4 @@ Positions are held overnight. There is no end-of-day sell-off.
 - Robinhood agentic account only. Never touch options positions. In dry run, no order tools at all.
 - Kill switch: create `KILL` (live) or `STOP_DRY` (dry runs) in this folder.
 - Copy on GitHub: `sync_github.py` copies the code, configs, prompts, states and logs to the `algo/` folder of the
-  myagent_v2 repo. Account numbers are masked there and bar data is excluded.
+  myagent_v3 repo. Account numbers are masked there and bar data is excluded.
