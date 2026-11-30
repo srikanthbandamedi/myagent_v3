@@ -38,3 +38,24 @@ limit is not modelled (same as earlier backtests).
 
 `ingest_5min.py` merges saved Robinhood 5-min results into `data/bars_5min` (used to backfill 68 S&P 100 names to Feb 23
 and add Nov 27 for every picker stock).
+
+## WaveTrend alone, no picker (`run_wt_only.py`)
+
+Request 2026-11-30: ignore the picker's liquidity / ADX / momentum steps; any universe stock with a WaveTrend buy cross
+may be bought that day. Same engine, period, 2 x $2,000 and QQQ settings. No list cap (the engine's usual ranking
+chooses when more stocks signal than there are slots).
+
+| Universe | Variant | Names/day | Trades | Win % | Avg/trade | Total P&L | Max DD |
+|---|---|---|---|---|---|---|---|
+| S&P 201-300 | picker (from above) | 10 | 1168 | 35.8 | +0.057% | +$1,331 | -$637 |
+| | WT cross yesterday | 7.7 | 876 | 32.1 | -0.030% | -$517 | -$838 |
+| | WT cross in last 5 days | 29.2 | 1697 | 30.3 | -0.023% | -$793 | -$1,660 |
+| Nasdaq 100 | picker (from above) | 10 | 900 | 36.0 | +0.094% | +$1,689 | -$436 |
+| | WT cross yesterday | 7.6 | 665 | 31.4 | -0.021% | -$281 | -$715 |
+| | WT cross in last 5 days | 28.5 | 1168 | 33.1 | -0.006% | -$137 | -$806 |
+| S&P 1-100 | picker (from above) | 10 | 1182 | 34.0 | +0.073% | +$1,718 | -$552 |
+| | WT cross yesterday | 7.8 | 886 | 34.7 | +0.015% | +$259 | -$464 |
+| | WT cross in last 5 days | 30.0 | 1567 | 32.0 | -0.017% | -$531 | -$1,219 |
+
+Verdict: replacing the picker with WaveTrend crosses loses money in 5 of 6 runs and trails the picker by $1,400-$2,100
+in every universe. The ADX + momentum picker is what makes the intraday rule profitable.
