@@ -59,3 +59,26 @@ chooses when more stocks signal than there are slots).
 
 Verdict: replacing the picker with WaveTrend crosses loses money in 5 of 6 runs and trails the picker by $1,400-$2,100
 in every universe. The ADX + momentum picker is what makes the intraday rule profitable.
+
+## WaveTrend swing trading, no intraday rule (`swing.py`)
+
+Request 2026-11-30: buy when WaveTrend turns buy (wt1 crosses above wt2 at the daily close), sell when it turns red
+(wt1 crosses below wt2), and take only the 2 strongest signals instead of every cross. Orders fill at the next day's open.
+2 slots x $2,000, Mar 2 - Nov 27 2026, open positions marked at the Nov 27 close. "Strongest" was tested two ways:
+`oversold` = lowest wt1 at the cross, `spread` = largest wt1 - wt2 gap. Each universe had about 1,400-1,460 buy crosses.
+
+| Universe | Strongest by | Trades | Win % | Avg/trade | Avg days held | Total P&L | Return on $4k | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| S&P 201-300 | oversold | 51 | 39.2 | +0.89% | 7.3 | +$907 | 23% | -$605 |
+| | spread | 58 | 34.5 | +0.22% | 6.4 | +$250 | 6% | -$1,196 |
+| Nasdaq 100 | oversold | 53 | 30.2 | -0.28% | 7.0 | -$301 | -8% | -$1,155 |
+| | spread | 49 | 42.9 | +0.91% | 7.6 | +$889 | 22% | -$812 |
+| S&P 1-100 | oversold | 51 | 35.3 | +0.60% | 7.4 | +$615 | 15% | -$924 |
+| | spread | 57 | 43.9 | +0.31% | 6.6 | +$355 | 9% | -$579 |
+
+Reference: intraday picker (Mar 16 - Nov 27) +$1,331 / +$1,689 / +$1,718 with -$637 / -$436 / -$552 drawdown.
+QQQ buy and hold Mar 2 - Nov 27: +7.2%. With 5 slots instead of 2 the swing results get worse (-$1,069 to +$914).
+
+Verdict: below the intraday picker in every universe, with larger drawdowns. Only about 50 trades per run, and the
+best "strongest" ranking flips between universes (oversold wins on S&P 201-300, loses on Nasdaq 100), so the
+positive runs look like luck in which 2 of ~8 daily crosses were taken, not a reliable edge.
